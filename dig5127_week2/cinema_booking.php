@@ -163,8 +163,28 @@ switch ($ticketCategory) {
         echo "Invalid ticket category.";
         break;
     }
+    echo "<h2>Final Booking Summary</h2>";
+    echo "Customer Name: " . $customerName . "<br>";
+    echo "Customer Age: " . $customerAge . "<br>";
+    echo "Ticket Category: " . $ticketCategory . "<br>";
+    echo "Ticket Price: " . $ticketPrice . "<br>";
+    echo "Number of Tickets: " . $numberOfTickets . "<br>";
+    echo "Subtotal: " . $subtotal . "<br>";
+    echo "Total Booking Fee: " . $totalBookingFee . "<br>";
+    echo "Booking Total: " . $bookingTotal . "<br>";
+    echo "<br>";
 
-
+    echo "<h3>Budget Status</h3>";
+    if ($isWithinBudget) {
+        echo "Booking is within budget.";
+    }else{
+        echo "Booking exceeds the budget.";       
+    }
+     echo "<br>";
+     echo "<h3>Selected Films</h3>";
+     foreach ($film as $films) {
+       echo $films . "<br>";
+    }
     ?>
     <?php
     include 'footer.php';
