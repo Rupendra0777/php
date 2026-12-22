@@ -25,6 +25,29 @@ if (mysqli_num_rows($result) > 0) {
     echo "0 results";
 }
 
+mysqli_data_seek($result, 0);
+?>
+<body>
+    <table border="1" cellpadding="5">
+        <tr>
+            <td>Author id </td>
+            <td>name</td>
+            <td>country</td>
+            
+        </tr>
+       
+        <?php
+            while ($row = mysqli_fetch_assoc($result)){
+                echo "<tr>";
+                    echo "<td>" . $row["author_id"] . "</td>";
+                    echo "<td>" . $row["name"] . "</td>";
+                    echo "<td>" . $row["country"] . "</td>";
+                 echo "</tr>";
+            }
+        ?>
+    </table>
+</body>
+<?php
 // Close connection
 mysqli_close($conn);
 ?>
